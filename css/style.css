@@ -1,0 +1,174 @@
+/* ── Base ── */
+body {
+    line-height: 1.6;
+    font-size: 16px;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+p { margin-bottom: 12px; }
+h2, h3, h4 { margin-top: 20px; margin-bottom: 10px; }
+
+/* ── Matrix display ── */
+.matrix-container { display: flex; flex-direction: column; align-items: center; margin: 20px 0; }
+.matrix-row { display: flex; align-items: center; margin: 1px 0; }
+
+/* ── Cards & sections ── */
+.math-section {
+    background-color: #f8fafc;
+    border-left: 4px solid #3b82f6;
+    transition: box-shadow 0.2s;
+}
+.math-section:hover {
+    box-shadow: 0 4px 16px rgba(59,130,246,0.10);
+}
+
+.problem-card { transition: all 0.3s ease; }
+.problem-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 20px -4px rgba(0,0,0,0.12);
+}
+
+/* ── Graph container ── */
+.graph-container {
+    background: linear-gradient(135deg, #f8faff 0%, #ffffff 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(59,130,246,0.08);
+    padding: 12px;
+    position: relative;
+    min-height: 320px;
+}
+
+.graph-container canvas {
+    border-radius: 8px;
+}
+
+/* ── Graph controls ── */
+.graph-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.graph-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+}
+.graph-btn:hover { filter: brightness(0.93); transform: translateY(-1px); }
+.graph-btn-blue  { background: #dbeafe; color: #1d4ed8; }
+.graph-btn-gray  { background: #f3f4f6; color: #374151; }
+.graph-btn-green { background: #d1fae5; color: #065f46; }
+
+/* ── Graph preset chips ── */
+.preset-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.preset-chip {
+    padding: 3px 10px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    border: 1px solid #bfdbfe;
+    transition: background 0.15s;
+}
+.preset-chip:hover { background: #dbeafe; }
+
+/* ── Error box ── */
+#graph-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    margin-top: 8px;
+}
+
+/* ── Matrix input ── */
+.matrix-input {
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    font-size: 1rem;
+    margin: 2px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #f9fafb;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.matrix-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+    background: #fff;
+}
+
+/* ── Tabs ── */
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.4s; }
+.nav-link.active {
+    border-bottom: 2px solid #3b82f6;
+    color: #3b82f6;
+    font-weight: 600;
+}
+
+/* ── Solution steps ── */
+.solution-step {
+    padding: 10px 0;
+    border-bottom: 1px dashed #e5e7eb;
+}
+.solution-step:last-child { border-bottom: none; }
+
+/* ── Tables in theory ── */
+table { border-collapse: collapse; }
+table th, table td { border: 1px solid #e5e7eb; }
+
+/* ── Practice exercises ── */
+.exercise-block {
+    border-left: 4px solid;
+    padding-left: 16px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) { .container { padding-left: 20px; padding-right: 20px; } }
+
+@media (max-width: 768px) {
+    .matrix-input { width: 36px; height: 36px; font-size: 0.82rem; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 20px; }
+    .graph-container { min-height: 260px; }
+}
+
+@media (max-width: 480px) {
+    .matrix-input { width: 28px; height: 28px; font-size: 0.7rem; }
+    .preset-chips { gap: 4px; }
+    .preset-chip { font-size: 0.72rem; padding: 2px 8px; }
+}
+
+/* ── Burger / Mobile menu ── */
+#mobile-menu {
+    animation: slideDown 0.25s ease;
+}
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.mobile-nav-link.active {
+    color: #3b82f6;
+    background: #eff6ff;
+    font-weight: 600;
+}
