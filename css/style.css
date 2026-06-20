@@ -128,6 +128,55 @@ h2, h3, h4 { margin-top: 20px; margin-bottom: 10px; }
 }
 .solution-step:last-child { border-bottom: none; }
 
+/* ── Увеличенный шрифт: блок теории и решение в практике ──
+   Перебивает мелкие Tailwind-классы (text-sm/text-xs), которые
+   используются внутри контента, вставляемого через innerHTML. */
+#theory-content,
+#random-problem-solution {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+#theory-content p,
+#theory-content li,
+#theory-content .text-sm,
+#theory-content .text-xs,
+#theory-content table,
+#theory-content td,
+#theory-content th,
+#random-problem-solution p,
+#random-problem-solution .text-sm,
+#random-problem-solution .text-xs {
+    font-size: 17px !important;
+}
+
+#theory-content h4 {
+    font-size: 1.25rem !important;
+}
+
+#theory-content h5 {
+    font-size: 1.05rem !important;
+}
+
+@media (max-width: 768px) {
+    #theory-content,
+    #random-problem-solution {
+        font-size: 16px;
+    }
+    #theory-content p,
+    #theory-content li,
+    #theory-content .text-sm,
+    #theory-content .text-xs,
+    #theory-content table,
+    #theory-content td,
+    #theory-content th,
+    #random-problem-solution p,
+    #random-problem-solution .text-sm,
+    #random-problem-solution .text-xs {
+        font-size: 16px !important;
+    }
+}
+
 /* ── Tables in theory ── */
 table { border-collapse: collapse; }
 table th, table td { border: 1px solid #e5e7eb; }
